@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoiceGen Pro - Document Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .logo-font { font-family: 'Pacifico', serif; }
+        .tab-active { background-color: #e0e7ff; color: #3730a3; }
+        .tab-inactive { color: #6b7280; }
+        .tab-inactive:hover { background-color: #f3f4f6; }
+        .hidden { display: none; }
+        .preview-container { max-height: 80vh; overflow-y: auto; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-indigo-600 mr-8 logo-font">
+                        InvoiceGen
+                    </div>
+                    <div class="text-gray-600">
+                        Document Generator
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="previewBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors flex items-center space-x-2 whitespace-nowrap">
+                        <i class="ri-eye-line"></i>
+                        <span>Preview</span>
+                    </button>
+                    <button id="exportBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2 whitespace-nowrap">
+                        <i class="ri-download-line"></i>
+                        <span>Export PDF</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Export Status -->
+            <div id="exportStatus" class="pb-4 hidden">
+                <div class="px-4 py-2 rounded-lg text-sm flex items-center space-x-2 bg-blue-100 text-blue-800">
+                    <i class="ri-loader-line animate-spin"></i>
+                    <span>Generating PDF...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Document Type Selection -->
+        <div id="documentTypeSelector" class="mb-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">Choose Document Type</h1>
+                <p class="text-gray-600">Select the type of document you want to create</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="doc-type-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-indigo-500" data-type="invoice">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="ri-file-text-line text-2xl text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Invoice</h3>
+                        <p class="text-gray-600 text-sm">Create professional invoices for your business</p>
+                    </div>
+                </div>
+                
+                <div class="doc-type-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-indigo-500" data-type="quotation">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="ri-file-list-line text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Quotation</h3>
+                        <p class="text-gray-600 text-sm">Generate quotes for potential clients</p>
+                    </div>
+                </div>
+                
+                <div class="doc-type-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-indigo-500" data-type="receipt">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="ri-receipt-line text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Receipt</h3>
+                        <p class="text-gray-600 text-sm">Create payment receipts and acknowledgments</p>
+                    </div>
+                </div>
+                
+                <div class="doc-type-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-indigo-500" data-type="work-order">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="ri-tools-line text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Work Order</h3>
+                        <p class="text-gray-600 text-sm">Create work orders for service requests</p>
+                    </div>
+                </div>
+                
+                <div class="doc-type-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-indigo-500" data-type="purchase-order">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="ri-shopping-cart-line text-2xl text-yellow-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Purchase Order</h3>
+                        <p class="text-gray-600 text-sm">Generate purchase orders for suppliers</p>
+                    </div>
+                </div>
+                
+                <div class="doc-type-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-indigo-500" data-type="credit-note">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="ri-file-reduce-line text-2xl text-red-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Credit Note</h3>
+                        <p class="text-gray-600 text-sm">Create credit notes for returns and adjustments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Editor -->
+        <div id="documentEditor" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Editor Panel -->
+                <div class="bg-white rounded-xl shadow-lg h-fit">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 id="editorTitle" class="text-2xl font-bold text-gray-900 mb-2">
+                            Create Document
+                        </h2>
+                        <p class="text-gray-600">Fill in the details to generate your document</p>
+                    </div>
+
+                    <!-- Section Navigation -->
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <nav class="flex space-x-1 overflow-x-auto">
+                            <button class="section-tab flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap tab-active" data-section="company">
+                                <i class="ri-building-line"></i>
+                                <span>Company Info</span>
+                            </button>
+                            <button class="section-tab flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap tab-inactive" data-section="client">
+                                <i class="ri-user-line"></i>
+                                <span>Client Info</span>
+                            </button>
+                            <button class="section-tab flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap tab-inactive" data-section="items">
+                                <i class="ri-list-check"></i>
+                                <span>Items</span>
+                            </button>
+                            <button class="section-tab flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap tab-inactive" data-section="notes">
+                                <i class="ri-sticky-note-line"></i>
+                                <span>Notes</span>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Section Content -->
+                    <div class="p-6">
+                        <!-- Company Section -->
+                        <div id="companySection" class="section-content">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                                    <input type="text" id="companyName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter company name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Address</label>
+                                    <textarea id="companyAddress" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter company address"></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                        <input type="tel" id="companyPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter phone number">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                        <input type="email" id="companyEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter email address">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Client Section -->
+                        <div id="clientSection" class="section-content hidden">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Client Name</label>
+                                    <input type="text" id="clientName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter client name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Client Company</label>
+                                    <input type="text" id="clientCompany" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter client company">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Client Address</label>
+                                    <textarea id="clientAddress" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter client address"></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                        <input type="tel" id="clientPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter phone number">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                        <input type="email" id="clientEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter email address">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Items Section -->
+                        <div id="itemsSection" class="section-content hidden">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-lg font-semibold text-gray-900">Items</h3>
+                                    <button id="addItemBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors flex items-center space-x-2 whitespace-nowrap">
+                                        <i class="ri-add-line"></i>
+                                        <span>Add Item</span>
+                                    </button>
+                                </div>
+                                
+                                <div id="itemsList" class="space-y-4">
+                                    <!-- Items will be dynamically added here -->
+                                </div>
+                                
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-gray-700">Subtotal:</span>
+                                        <span id="subtotalAmount" class="font-semibold">$0.00</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-gray-700">Tax:</span>
+                                        <span id="taxAmount" class="font-semibold">$0.00</span>
+                                    </div>
+                                    <div class="border-t pt-2">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-lg font-bold text-gray-900">Total:</span>
+                                            <span id="totalAmount" class="text-lg font-bold text-indigo-600">$0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes Section -->
+                        <div id="notesSection" class="section-content hidden">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Document Number</label>
+                                    <input type="text" id="documentNumber" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="0001">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                    <input type="date" id="documentDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Notes</label>
+                                    <textarea id="notesText" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Add any additional notes or terms..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="bg-white rounded-xl shadow-lg h-fit preview-container">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Live Preview</h3>
+                    </div>
+                    <div id="previewContent" class="p-6">
+                        <!-- Preview content will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Preview Modal -->
+        <div id="fullPreviewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-full overflow-y-auto">
+                <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Document Preview</h3>
+                    <button id="closePreviewBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="ri-close-line text-2xl"></i>
+                    </button>
+                </div>
+                <div id="fullPreviewContent" class="p-6">
+                    <!-- Full preview content will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let selectedDocumentType = '';
+        let documentData = {
+            company: { name: '', address: '', phone: '', email: '' },
+            client: { name: '', company: '', address: '', phone: '', email: '' },
+            items: [],
+            notes: '',
+            documentNumber: '0001',
+            documentDate: new Date().toISOString().split('T')[0],
+            payment: { subtotal: 0, tax: 0, total: 0 }
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            updatePreview();
+        });
+
+        function setupEventListeners() {
+            // Document type selection
+            document.querySelectorAll('.doc-type-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    selectedDocumentType = this.dataset.type;
+                    showDocumentEditor();
+                });
+            });
+
+            // Section tabs
+            document.querySelectorAll('.section-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    switchSection(section);
+                });
+            });
+
+            // Form inputs
+            document.getElementById('companyName').addEventListener('input', updateCompanyData);
+            document.getElementById('companyAddress').addEventListener('input', updateCompanyData);
+            document.getElementById('companyPhone').addEventListener('input', updateCompanyData);
+            document.getElementById('companyEmail').addEventListener('input', updateCompanyData);
+
+            document.getElementById('clientName').addEventListener('input', updateClientData);
+            document.getElementById('clientCompany').addEventListener('input', updateClientData);
+            document.getElementById('clientAddress').addEventListener('input', updateClientData);
+            document.getElementById('clientPhone').addEventListener('input', updateClientData);
+            document.getElementById('clientEmail').addEventListener('input', updateClientData);
+
+            document.getElementById('notesText').addEventListener('input', updateNotesData);
+            document.getElementById('documentNumber').addEventListener('input', updateDocumentData);
+            document.getElementById('documentDate').addEventListener('input', updateDocumentData);
+
+            // Add item button
+            document.getElementById('addItemBtn').addEventListener('click', addItem);
+
+            // Preview and export buttons
+            document.getElementById('previewBtn').addEventListener('click', showFullPreview);
+            document.getElementById('exportBtn').addEventListener('click', exportToPDF);
+            document.getElementById('closePreviewBtn').addEventListener('click', closeFullPreview);
+
+            // Set default date
+            document.getElementById('documentDate').value = new Date().toISOString().split('T')[0];
+        }
+
+        function showDocumentEditor() {
+            document.getElementById('documentTypeSelector').classList.add('hidden');
+            document.getElementById('documentEditor').classList.remove('hidden');
+            document.getElementById('editorTitle').textContent = `Create ${getDocumentTitle()}`;
+            updatePreview();
+        }
+
+        function switchSection(section) {
+            // Update tabs
+            document.querySelectorAll('.section-tab').forEach(tab => {
+                tab.classList.remove('tab-active');
+                tab.classList.add('tab-inactive');
+            });
+            document.querySelector(`[data-section="${section}"]`).classList.add('tab-active');
+            document.querySelector(`[data-section="${section}"]`).classList.remove('tab-inactive');
+
+            // Update content
+            document.querySelectorAll('.section-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`${section}Section`).classList.remove('hidden');
+        }
+
+        function getDocumentTitle() {
+            const titles = {
+                'invoice': 'Invoice',
+                'work-order': 'Work Order',
+                'purchase-order': 'Purchase Order',
+                'credit-note': 'Credit Note',
+                'quotation': 'Quotation',
+                'receipt': 'Receipt'
+            };
+            return titles[selectedDocumentType] || 'Document';
+        }
+
+        function getDocumentTitleUpper() {
+            const titles = {
+                'invoice': 'INVOICE',
+                'work-order': 'WORK ORDER',
+                'purchase-order': 'PURCHASE ORDER',
+                'credit-note': 'CREDIT NOTE',
+                'quotation': 'QUOTATION',
+                'receipt': 'RECEIPT'
+            };
+            return titles[selectedDocumentType] || 'DOCUMENT';
+        }
+
+        function updateCompanyData() {
+            documentData.company = {
+                name: document.getElementById('companyName').value,
+                address: document.getElementById('companyAddress').value,
+                phone: document.getElementById('companyPhone').value,
+                email: document.getElementById('companyEmail').value
+            };
+            updatePreview();
+        }
+
+        function updateClientData() {
+            documentData.client = {
+                name: document.getElementById('clientName').value,
+                company: document.getElementById('clientCompany').value,
+                address: document.getElementById('clientAddress').value,
+                phone: document.getElementById('clientPhone').value,
+                email: document.getElementById('clientEmail').value
+            };
+            updatePreview();
+        }
+
+        function updateNotesData() {
+            documentData.notes = document.getElementById('notesText').value;
+            updatePreview();
+        }
+
+        function updateDocumentData() {
+            documentData.documentNumber = document.getElementById('documentNumber').value || '0001';
+            documentData.documentDate = document.getElementById('documentDate').value;
+            updatePreview();
+        }
+
+        function addItem() {
+            const itemId = 'item_' + Date.now();
+            const itemHtml = `
+                <div class="item-row border border-gray-200 rounded-lg p-4" data-item-id="${itemId}">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <input type="text" class="item-description w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Item description">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                            <input type="number" class="item-quantity w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="1" min="1" value="1">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Rate</label>
+                            <input type="number" class="item-rate w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tax %</label>
+                            <input type="number" class="item-tax w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="0" min="0" max="100" value="0">
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold text-gray-900">Amount: $<span class="item-amount">0.00</span></span>
+                        <button class="remove-item-btn text-red-600 hover:text-red-700 flex items-center space-x-1">
+                            <i class="ri-delete-bin-line"></i>
+                            <span>Remove</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('itemsList').insertAdjacentHTML('beforeend', itemHtml);
+            
+            // Add event listeners for the new item
+            const itemElement = document.querySelector(`[data-item-id="${itemId}"]`);
+            itemElement.querySelector('.item-description').addEventListener('input', updateItemsData);
+            itemElement.querySelector('.item-quantity').addEventListener('input', updateItemsData);
+            itemElement.querySelector('.item-rate').addEventListener('input', updateItemsData);
+            itemElement.querySelector('.item-tax').addEventListener('input', updateItemsData);
+            itemElement.querySelector('.remove-item-btn').addEventListener('click', function() {
+                itemElement.remove();
+                updateItemsData();
+            });
+            
+            updateItemsData();
+        }
+
+        function updateItemsData() {
+            const itemRows = document.querySelectorAll('.item-row');
+            documentData.items = [];
+            
+            itemRows.forEach(row => {
+                const description = row.querySelector('.item-description').value;
+                const quantity = parseFloat(row.querySelector('.item-quantity').value) || 0;
+                const rate = parseFloat(row.querySelector('.item-rate').value) || 0;
+                const tax = parseFloat(row.querySelector('.item-tax').value) || 0;
+                
+                const subtotal = quantity * rate;
+                const taxAmount = subtotal * (tax / 100);
+                const amount = subtotal + taxAmount;
+                
+                row.querySelector('.item-amount').textContent = amount.toFixed(2);
+                
+                if (description || quantity || rate) {
+                    documentData.items.push({
+                        description,
+                        quantity,
+                        rate,
+                        tax,
+                        amount
+                    });
+                }
+            });
+            
+            updatePaymentCalculations();
+            updatePreview();
+        }
+
+        function updatePaymentCalculations() {
+            let subtotal = 0;
+            let totalTax = 0;
+            
+            documentData.items.forEach(item => {
+                const itemSubtotal = item.quantity * item.rate;
+                const itemTax = itemSubtotal * (item.tax / 100);
+                subtotal += itemSubtotal;
+                totalTax += itemTax;
+            });
+            
+            const total = subtotal + totalTax;
+            
+            documentData.payment = {
+                subtotal,
+                tax: totalTax,
+                total
+            };
+            
+            document.getElementById('subtotalAmount').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('taxAmount').textContent = `$${totalTax.toFixed(2)}`;
+            document.getElementById('totalAmount').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function updatePreview() {
+            const previewHtml = generatePreviewHtml();
+            document.getElementById('previewContent').innerHTML = previewHtml;
+        }
+
+        function generatePreviewHtml() {
+            if (!selectedDocumentType) return '<p class="text-gray-500">Please select a document type</p>';
+            
+            const itemsHtml = documentData.items.length > 0 ? 
+                documentData.items.map(item => `
+                    <tr>
+                        <td class="border border-gray-300 px-4 py-2">${item.description}</td>
+                        <td class="border border-gray-300 px-4 py-2 text-right">${item.quantity}</td>
+                        <td class="border border-gray-300 px-4 py-2 text-right">$${item.rate.toFixed(2)}</td>
+                        <td class="border border-gray-300 px-4 py-2 text-right">${item.tax}%</td>
+                        <td class="border border-gray-300 px-4 py-2 text-right">$${item.amount.toFixed(2)}</td>
+                    </tr>
+                `).join('') :
+                '<tr><td colspan="5" class="border border-gray-300 px-4 py-8 text-center text-gray-500">No items added yet</td></tr>';
+
+            return `
+                <div class="bg-white">
+                    <!-- Header -->
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <div class="text-2xl font-bold text-indigo-600 mb-2">
+                                ${documentData.company.name || 'Company Name'}
+                            </div>
+                            <div class="text-gray-600">
+                                <div>${documentData.company.address || 'Company Address'}</div>
+                                <div>${documentData.company.phone || 'Phone Number'}</div>
+                                <div>${documentData.company.email || 'Email Address'}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-gray-900 mb-2">
+                                ${getDocumentTitleUpper()}
+                            </div>
+                            <div class="text-gray-600">
+                                <div>#${documentData.documentNumber}</div>
+                                <div>Date: ${documentData.documentDate ? new Date(documentData.documentDate).toLocaleDateString() : 'Today'}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <div class="text-lg font-semibold text-gray-900 mb-2">Bill To:</div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="font-medium">${documentData.client.name || 'Client Name'}</div>
+                                ${documentData.client.company ? `<div class="text-gray-600">${documentData.client.company}</div>` : ''}
+                                <div class="text-gray-600">
+                                    <div>${documentData.client.address || 'Client Address'}</div>
+                                    <div>${documentData.client.phone || 'Client Phone'}</div>
+                                    <div>${documentData.client.email || 'Client Email'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-semibold text-gray-900 mb-2">Ship To:</div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="font-medium">${documentData.client.name || 'Client Name'}</div>
+                                ${documentData.client.company ? `<div class="text-gray-600">${documentData.client.company}</div>` : ''}
+                                <div class="text-gray-600">
+                                    <div>${documentData.client.address || 'Client Address'}</div>
+                                    <div>${documentData.client.phone || 'Client Phone'}</div>
+                                    <div>${documentData.client.email || 'Client Email'}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="mb-8">
+                        <table class="w-full border-collapse border border-gray-300">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Description</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-right">Qty</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-right">Rate</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-right">Tax (%)</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${itemsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Payment Summary -->
+                    <div class="flex justify-end mb-8">
+                        <div class="w-80">
+                            <div class="bg-gray-50 p-4 rounded-lg space-y-2">
+                                <div class="flex justify-between">
+                                    <span>Subtotal:</span>
+                                    <span>$${documentData.payment.subtotal.toFixed(2)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tax:</span>
+                                    <span>$${documentData.payment.tax.toFixed(2)}</span>
+                                </div>
+                                <div class="border-t pt-2">
+                                    <div class="flex justify-between font-bold text-lg">
+                                        <span>Total:</span>
+                                        <span>$${documentData.payment.total.toFixed(2)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${documentData.notes ? `
+                    <!-- Notes -->
+                    <div class="mb-8">
+                        <div class="text-lg font-semibold text-gray-900 mb-2">Notes:</div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-gray-700">${documentData.notes}</p>
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- Signature -->
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <div class="text-sm text-gray-600 mb-2">Authorized Signature:</div>
+                            <div class="w-48 h-16 border-b-2 border-gray-300 flex items-end justify-center">
+                                <span class="text-gray-400 text-sm mb-2">Signature</span>
+                            </div>
+                        </div>
+                        <div class="text-right text-sm text-gray-600">
+                            <div>Generated on ${new Date().toLocaleDateString()}</div>
+                            <div>InvoiceGen Pro</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showFullPreview() {
+            if (!selectedDocumentType) {
+                alert('Please select a document type first');
+                return;
+            }
+            
+            const fullPreviewHtml = generatePreviewHtml();
+            document.getElementById('fullPreviewContent').innerHTML = fullPreviewHtml;
+            document.getElementById('fullPreviewModal').classList.remove('hidden');
+        }
+
+        function closeFullPreview() {
+            document.getElementById('fullPreviewModal').classList.add('hidden');
+        }
+
+        function exportToPDF() {
+            if (!selectedDocumentType) {
+                alert('Please select a document type first');
+                return;
+            }
+
+            const exportStatus = document.getElementById('exportStatus');
+            const exportBtn = document.getElementById('exportBtn');
+            
+            exportStatus.classList.remove('hidden');
+            exportBtn.disabled = true;
+            exportBtn.innerHTML = '<i class="ri-loader-line animate-spin"></i><span>Exporting...</span>';
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                // PDF generation logic
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                let yPosition = 20;
+
+                // Header
+                doc.setFontSize(24);
+                doc.setTextColor(79, 70, 229);
+                doc.text(getDocumentTitleUpper(), pageWidth - 20, yPosition, { align: 'right' });
+
+                // Company Information
+                yPosition = 50;
+                doc.setFontSize(16);
+                doc.setTextColor(79, 70, 229);
+                doc.text(documentData.company.name || 'Company Name', 20, yPosition);
+
+                yPosition += 8;
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                if (documentData.company.address) {
+                    doc.text(documentData.company.address, 20, yPosition);
+                    yPosition += 5;
+                }
+                if (documentData.company.phone) {
+                    doc.text(`Phone: ${documentData.company.phone}`, 20, yPosition);
+                    yPosition += 5;
+                }
+                if (documentData.company.email) {
+                    doc.text(`Email: ${documentData.company.email}`, 20, yPosition);
+                    yPosition += 5;
+                }
+
+                // Document Details
+                let rightYPosition = 50;
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Document #: ${documentData.documentNumber}`, pageWidth - 20, rightYPosition, { align: 'right' });
+                rightYPosition += 7;
+                doc.text(`Date: ${documentData.documentDate ? new Date(documentData.documentDate).toLocaleDateString() : new Date().toLocaleDateString()}`, pageWidth - 20, rightYPosition, { align: 'right' });
+
+                // Client Information
+                yPosition = Math.max(yPosition, rightYPosition) + 15;
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Bill To:', 20, yPosition);
+
+                let billToY = yPosition + 8;
+                doc.setFontSize(11);
+                doc.setTextColor(79, 70, 229);
+                doc.text(documentData.client.name || 'Client Name', 20, billToY);
+
+                billToY += 6;
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                if (documentData.client.company) {
+                    doc.text(documentData.client.company, 20, billToY);
+                    billToY += 5;
+                }
+                if (documentData.client.address) {
+                    doc.text(documentData.client.address, 20, billToY);
+                    billToY += 5;
+                }
+                if (documentData.client.phone) {
+                    doc.text(`Phone: ${documentData.client.phone}`, 20, billToY);
+                    billToY += 5;
+                }
+                if (documentData.client.email) {
+                    doc.text(`Email: ${documentData.client.email}`, 20, billToY);
+                    billToY += 5;
+                }
+
+                // Items Table
+                yPosition = billToY + 15;
+                const tableColumns = ['Description', 'Qty', 'Rate', 'Tax (%)', 'Amount'];
+                const tableRows = documentData.items.length > 0 ? 
+                    documentData.items.map(item => [
+                        item.description || '',
+                        item.quantity.toString(),
+                        `$${item.rate.toFixed(2)}`,
+                        `${item.tax}%`,
+                        `$${item.amount.toFixed(2)}`
+                    ]) : 
+                    [['No items added', '', '', '', '']];
+
+                doc.autoTable({
+                    head: [tableColumns],
+                    body: tableRows,
+                    startY: yPosition,
+                    theme: 'grid',
+                    styles: {
+                        fontSize: 10,
+                        cellPadding: 5,
+                    },
+                    headStyles: {
+                        fillColor: [79, 70, 229],
+                        textColor: 255,
+                        fontSize: 11,
+                        fontStyle: 'bold',
+                    },
+                    columnStyles: {
+                        0: { cellWidth: 70 },
+                        1: { cellWidth: 20, halign: 'center' },
+                        2: { cellWidth: 25, halign: 'right' },
+                        3: { cellWidth: 20, halign: 'center' },
+                        4: { cellWidth: 25, halign: 'right' },
+                    },
+                    margin: { left: 20, right: 20 },
+                });
+
+                // Payment Summary
+                yPosition = doc.lastAutoTable.finalY + 15;
+                const summaryX = pageWidth - 80;
+
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+
+                doc.text('Subtotal:', summaryX, yPosition);
+                doc.text(`$${documentData.payment.subtotal.toFixed(2)}`, pageWidth - 20, yPosition, { align: 'right' });
+                yPosition += 7;
+
+                doc.text('Tax:', summaryX, yPosition);
+                doc.text(`$${documentData.payment.tax.toFixed(2)}`, pageWidth - 20, yPosition, { align: 'right' });
+                yPosition += 7;
+
+                doc.setLineWidth(0.5);
+                doc.line(summaryX, yPosition, pageWidth - 20, yPosition);
+                yPosition += 7;
+
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Total:', summaryX, yPosition);
+                doc.setTextColor(79, 70, 229);
+                doc.text(`$${documentData.payment.total.toFixed(2)}`, pageWidth - 20, yPosition, { align: 'right' });
+
+                // Notes
+                if (documentData.notes) {
+                    yPosition += 15;
+                    doc.setFontSize(11);
+                    doc.setTextColor(0, 0, 0);
+                    doc.text('Notes:', 20, yPosition);
+                    yPosition += 7;
+                    doc.setFontSize(10);
+                    doc.setTextColor(100, 100, 100);
+                    const noteLines = doc.splitTextToSize(documentData.notes, pageWidth - 40);
+                    noteLines.forEach(line => {
+                        doc.text(line, 20, yPosition);
+                        yPosition += 5;
+                    });
+                }
+
+                // Signature
+                yPosition = pageHeight - 40;
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text('Authorized Signature:', 20, yPosition);
+                doc.setLineWidth(0.5);
+                doc.line(20, yPosition + 15, 120, yPosition + 15);
+
+                // Footer
+                doc.setFontSize(8);
+                doc.setTextColor(150, 150, 150);
+                doc.text(`Generated on ${new Date().toLocaleDateString()}`, pageWidth - 20, yPosition + 20, { align: 'right' });
+                doc.text('InvoiceGen Pro', pageWidth - 20, yPosition + 25, { align: 'right' });
+
+                // Save PDF
+                const fileName = `${getDocumentTitleUpper()}_${documentData.documentNumber}_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+
+                // Success feedback
+                exportStatus.innerHTML = '<div class="px-4 py-2 rounded-lg text-sm flex items-center space-x-2 bg-green-100 text-green-800"><i class="ri-check-line"></i><span>PDF exported successfully!</span></div>';
+                
+                setTimeout(() => {
+                    exportStatus.classList.add('hidden');
+                }, 3000);
+
+            } catch (error) {
+                console.error('PDF export error:', error);
+                exportStatus.innerHTML = '<div class="px-4 py-2 rounded-lg text-sm flex items-center space-x-2 bg-red-100 text-red-800"><i class="ri-error-warning-line"></i><span>Export failed. Please try again.</span></div>';
+                
+                setTimeout(() => {
+                    exportStatus.classList.add('hidden');
+                }, 3000);
+            } finally {
+                exportBtn.disabled = false;
+                exportBtn.innerHTML = '<i class="ri-download-line"></i><span>Export PDF</span>';
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('fullPreviewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFullPreview();
+            }
+        });
+    </script>
+</body>
+</html>
