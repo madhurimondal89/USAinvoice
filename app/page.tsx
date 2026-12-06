@@ -261,6 +261,84 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section (AEO & GEO Optimized) */}
+      <section id="faq" className="py-20 bg-gray-50 border-t border-gray-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is InvoiceGen free to use and does it require registration?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, InvoiceGen is 100% free to use with no sign-up or account required. You can create, customize, print, and export unlimited business documents directly in your web browser."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is my company and client data stored on your servers?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. InvoiceGen runs 100% client-side in your browser. All form drafts are auto-saved locally in your browser's localStorage, and PDFs are generated on your device without uploading sensitive financial data to any server."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What types of business documents can I create?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can create 9 US and EU standard business documents: Commercial Invoices, Quotes/Estimates, Purchase Orders (PO), Work Orders/Job Tickets, Credit Notes/Memos, Payment Receipts, Delivery Notes/Packing Slips, Shipping/Delivery Orders, and Bills of Lading (BOL)."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does InvoiceGen support multi-page PDFs, custom taxes, and backups?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Multi-page PDFs automatically repeat your header and add page numbers on every page. You can also toggle between Tax Exclusive and Tax Inclusive per item, print directly, or export and import your document data as a JSON backup file."
+                  }
+                }
+              ]
+            })
+          }}
+        />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
+            <p className="text-lg text-gray-600">Quick answers about privacy, supported documents, and PDF exports</p>
+          </div>
+          <div className="space-y-4">
+            {[
+              {
+                q: "Is InvoiceGen free to use and does it require registration?",
+                a: "Yes, InvoiceGen is 100% free with zero sign-up required. You can create, customize, print, and download unlimited PDF documents instantly."
+              },
+              {
+                q: "Is my company and client data stored on your servers?",
+                a: "No. Everything runs 100% client-side inside your browser. Drafts auto-save to your browser's localStorage, and PDFs are generated locally on your device for complete privacy."
+              },
+              {
+                q: "What types of business documents can I create?",
+                a: "You can create 9 international US/EU standard documents: Commercial Invoices, Quotes/Estimates, Purchase Orders (PO), Work Orders, Credit Memos, Payment Receipts, Delivery Notes/Packing Slips, Shipping Orders, and Bills of Lading (BOL) — each with its own tailored layout."
+              },
+              {
+                q: "Does InvoiceGen support multi-page PDFs, custom taxes, and backups?",
+                a: "Yes. Multi-page PDFs automatically repeat headers and add page numbers on every page. You can also switch between Tax Exclusive and Tax Inclusive modes, hide prices for Packing Slips, and export/import JSON backups."
+              }
+            ].map((item, idx) => (
+              <div key={idx} className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.q}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-indigo-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -298,10 +376,9 @@ export default function Home() {
             <div>
               <h3 className="text-lg font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
-                <li>Documentation</li>
-                <li>Help Center</li>
-                <li>Contact Us</li>
-                <li>API Reference</li>
+                <li><Link href="/guide" className="hover:text-white transition-colors">User Guide</Link></li>
+                <li><Link href="/generator" className="hover:text-white transition-colors">Document Generator</Link></li>
+                <li><a href="#faq" onClick={(e) => handleSmoothScroll(e, 'faq')} className="hover:text-white transition-colors cursor-pointer">FAQ</a></li>
               </ul>
             </div>
             <div>
@@ -315,7 +392,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 InvoiceGen. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} InvoiceGen. All rights reserved.</p>
           </div>
         </div>
       </footer>
