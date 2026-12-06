@@ -1,8 +1,8 @@
-# InvoiceGen
+# USAinvoice
 
 > Free, 100% browser-based business document and invoice generator supporting 9 US and EU standard document types with zero sign-up and instant client-side PDF export.
 
-InvoiceGen allows freelancers, small businesses, contractors, and logistics teams to create, customize, print, and export professional business documents directly in the browser. All data remains private on the user's device via `localStorage` auto-save and JSON backup/restore.
+USAinvoice allows freelancers, small businesses, contractors, and logistics teams to create, customize, print, and export professional business documents directly in the browser. All data remains private on the user's device via `localStorage` auto-save and JSON backup/restore.
 
 ## Supported Document Types
 - [Commercial Invoice](/generator?type=invoice): Standard billing invoice with payment methods, bank details, due date, and itemized tax breakdown.

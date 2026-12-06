@@ -20,7 +20,7 @@ export default function Home() {
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center">
               <div className="text-2xl font-bold text-indigo-600" style={{ fontFamily: 'Pacifico, serif' }}>
-                InvoiceGen
+                USAinvoice
               </div>
             </div>
             <nav className="hidden md:flex items-center space-x-8">
@@ -272,10 +272,10 @@ export default function Home() {
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Is InvoiceGen free to use and does it require registration?",
+                  "name": "Is USAinvoice free to use and does it require registration?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes, InvoiceGen is 100% free to use with no sign-up or account required. You can create, customize, print, and export unlimited business documents directly in your web browser."
+                    "text": "Yes, USAinvoice is 100% free to use with no sign-up or account required. You can create, customize, print, and export unlimited business documents directly in your web browser."
                   }
                 },
                 {
@@ -283,7 +283,7 @@ export default function Home() {
                   "name": "Is my company and client data stored on your servers?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. InvoiceGen runs 100% client-side in your browser. All form drafts are auto-saved locally in your browser's localStorage, and PDFs are generated on your device without uploading sensitive financial data to any server."
+                    "text": "No. USAinvoice runs 100% client-side in your browser. All form drafts are auto-saved locally in your browser's localStorage, and PDFs are generated on your device without uploading sensitive financial data to any server."
                   }
                 },
                 {
@@ -296,7 +296,7 @@ export default function Home() {
                 },
                 {
                   "@type": "Question",
-                  "name": "Does InvoiceGen support multi-page PDFs, custom taxes, and backups?",
+                  "name": "Does USAinvoice support multi-page PDFs, custom taxes, and backups?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Multi-page PDFs automatically repeat your header and add page numbers on every page. You can also toggle between Tax Exclusive and Tax Inclusive per item, print directly, or export and import your document data as a JSON backup file."
@@ -314,8 +314,8 @@ export default function Home() {
           <div className="space-y-4">
             {[
               {
-                q: "Is InvoiceGen free to use and does it require registration?",
-                a: "Yes, InvoiceGen is 100% free with zero sign-up required. You can create, customize, print, and download unlimited PDF documents instantly."
+                q: "Is USAinvoice free to use and does it require registration?",
+                a: "Yes, USAinvoice is 100% free with zero sign-up required. You can create, customize, print, and download unlimited PDF documents instantly."
               },
               {
                 q: "Is my company and client data stored on your servers?",
@@ -326,7 +326,7 @@ export default function Home() {
                 a: "You can create 9 international US/EU standard documents: Commercial Invoices, Quotes/Estimates, Purchase Orders (PO), Work Orders, Credit Memos, Payment Receipts, Delivery Notes/Packing Slips, Shipping Orders, and Bills of Lading (BOL) — each with its own tailored layout."
               },
               {
-                q: "Does InvoiceGen support multi-page PDFs, custom taxes, and backups?",
+                q: "Does USAinvoice support multi-page PDFs, custom taxes, and backups?",
                 a: "Yes. Multi-page PDFs automatically repeat headers and add page numbers on every page. You can also switch between Tax Exclusive and Tax Inclusive modes, hide prices for Packing Slips, and export/import JSON backups."
               }
             ].map((item, idx) => (
@@ -358,7 +358,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
               <div className="text-2xl font-bold mb-4" style={{ fontFamily: 'Pacifico, serif' }}>
-                InvoiceGen
+                USAinvoice
               </div>
               <p className="text-gray-400">
                 Create professional business documents with ease
@@ -392,7 +392,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} InvoiceGen. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} USAinvoice. All rights reserved.</p>
           </div>
         </div>
       </footer>

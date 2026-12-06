@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "InvoiceGen — Free Commercial Invoice, Quote, PO & Packing Slip Generator",
-    template: "%s | InvoiceGen",
+    default: "USAinvoice — Free Commercial Invoice, Quote, PO & Packing Slip Generator",
+    template: "%s | USAinvoice",
   },
   description:
     "Create professional commercial invoices, quotes, purchase orders, work orders, credit memos, receipts, delivery notes, and bills of lading free in your browser. Zero sign-up, auto-save drafts, custom themes, and instant PDF export.",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     "browser based invoice app",
     "no signup invoice pdf",
   ],
-  authors: [{ name: "InvoiceGen" }],
-  creator: "InvoiceGen",
+  authors: [{ name: "USAinvoice" }],
+  creator: "USAinvoice",
   robots: {
     index: true,
     follow: true,
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "InvoiceGen — Free Business Document & Invoice Generator",
+    title: "USAinvoice — Free Business Document & Invoice Generator",
     description:
       "Generate 9 types of US/EU standard business documents free in your browser: Commercial Invoices, Quotes, POs, Work Orders, Credit Memos, Receipts, Delivery Notes & Bills of Lading.",
-    siteName: "InvoiceGen",
+    siteName: "USAinvoice",
   },
   twitter: {
     card: "summary_large_image",
-    title: "InvoiceGen — Free Business Document & Invoice Generator",
+    title: "USAinvoice — Free Business Document & Invoice Generator",
     description:
       "Create and export professional invoices, quotes, POs, and shipping documents in seconds. 100% browser-based, private, and free.",
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 const softwareAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "InvoiceGen",
+  name: "USAinvoice",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any (Web Browser)",
   offers: {

@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "User Guide — How to Create & Export Business Documents",
   description:
-    "Step-by-step guide on using InvoiceGen to create commercial invoices, quotes, purchase orders, work orders, credit memos, and shipping documents with custom tax rates, themes, and JSON backups.",
+    "Step-by-step guide on using USAinvoice to create commercial invoices, quotes, purchase orders, work orders, credit memos, and shipping documents with custom tax rates, themes, and JSON backups.",
 };
 
 const howToJsonLd = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to Create and Export a Business Invoice or Document with InvoiceGen",
+  name: "How to Create and Export a Business Invoice or Document with USAinvoice",
   description:
     "Create professional US/EU standard business documents free in your browser without signing up.",
   step: [

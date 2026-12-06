@@ -91,7 +91,7 @@ function GeneratorContent() {
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center">
               <Link href="/" className="text-2xl font-bold text-indigo-600 mr-8" style={{fontFamily: 'Pacifico, serif'}}>
-                InvoiceGen
+                USAinvoice
               </Link>
               <div className="text-gray-600 hidden sm:block">
                 Document Generator

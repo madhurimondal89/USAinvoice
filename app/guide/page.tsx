@@ -76,7 +76,7 @@ export default function GuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-5">
             <Link href="/" className="text-2xl font-bold text-indigo-600" style={{ fontFamily: 'Pacifico, serif' }}>
-              InvoiceGen
+              USAinvoice
             </Link>
             <nav className="flex items-center space-x-6">
               <Link href="/" className="text-gray-700 hover:text-indigo-600 transition-colors text-sm font-medium">
@@ -103,7 +103,7 @@ export default function GuidePage() {
             User Guide
           </span>
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            How to Use InvoiceGen
+            How to Use USAinvoice
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Create professional invoices, quotes, purchase orders, and shipping documents in minutes — no account required.
