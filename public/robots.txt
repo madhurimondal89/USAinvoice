@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://usainvoice.invoicegenius.in/sitemap.xml

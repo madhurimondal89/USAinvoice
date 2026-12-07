@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://usainvoice.invoicegenius.in"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "USAinvoice — Free Commercial Invoice, Quote, PO & Packing Slip Generator",
     template: "%s | USAinvoice",
@@ -35,6 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "https://usainvoice.invoicegenius.in",
     title: "USAinvoice — Free Business Document & Invoice Generator",
     description:
       "Generate 9 types of US/EU standard business documents free in your browser: Commercial Invoices, Quotes, POs, Work Orders, Credit Memos, Receipts, Delivery Notes & Bills of Lading.",
@@ -52,8 +57,11 @@ const softwareAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "USAinvoice",
+  url: "https://usainvoice.invoicegenius.in",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any (Web Browser)",
+  inLanguage: "en-US",
+  areaServed: ["US", "EU", "GB", "CA", "AU"],
   offers: {
     "@type": "Offer",
     price: "0",

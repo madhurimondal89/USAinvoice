@@ -1,21 +1,23 @@
 # USAinvoice
 
-> Free, 100% browser-based business document and invoice generator supporting 9 US and EU standard document types with zero sign-up and instant client-side PDF export.
+> Free, 100% browser-based business document and invoice generator built for US, UK, and European businesses—supporting 9 standard document types with zero sign-up and instant client-side PDF export.
 
-USAinvoice allows freelancers, small businesses, contractors, and logistics teams to create, customize, print, and export professional business documents directly in the browser. All data remains private on the user's device via `localStorage` auto-save and JSON backup/restore.
+Official URL: https://usainvoice.invoicegenius.in
+
+USAinvoice allows freelancers, contractors, SMBs, and logistics teams across the USA and Europe to create, customize, print, and export professional business documents directly in the browser. It supports USD ($), EUR (€), GBP (£), US Sales Tax (Tax Exclusive), EU/UK VAT (Tax Inclusive), and US Letter / Legal / A4 / A3 paper sizes. All data remains private on the user's device via `localStorage` auto-save and JSON backup/restore.
 
 ## Supported Document Types
-- [Commercial Invoice](/generator?type=invoice): Standard billing invoice with payment methods, bank details, due date, and itemized tax breakdown.
-- [Quote / Estimate](/generator?type=quotation): Formal price quotation with "Valid Until" expiry date, estimated total, and client acceptance signature block.
-- [Purchase Order (PO)](/generator?type=purchase-order): Procurement order issued to vendors/suppliers with expected delivery date and supplier acknowledgment.
-- [Work Order / Job Ticket](/generator?type=work-order): Job authorization with assigned technician, priority level, job site, scheduled/completion dates, and dual sign-off.
-- [Credit Note / Memo](/generator?type=credit-note): Billing adjustment referencing the original invoice number, date, reason for credit, and RMA number.
-- [Payment Receipt](/generator?type=receipt): Payment confirmation receipt featuring a "PAID - PAYMENT RECEIVED" badge and settlement summary.
-- [Delivery Note / Packing Slip](/generator?type=road-challan): Logistics dispatch document with carrier/vehicle details, optional price-hiding (Packing Slip mode), and dual carrier/recipient signatures.
-- [Shipping / Delivery Order](/generator?type=delivery-instruction): Freight dispatch instructions for carriers and warehouse teams.
-- [Bill of Lading (BOL) / Waybill](/generator?type=eway-bill): Carrier consignment document with consignor/consignee details and route information.
+- [Commercial Invoice](https://usainvoice.invoicegenius.in/generator?type=invoice): Standard billing invoice with payment methods, bank details, due date, and itemized tax breakdown.
+- [Quote / Estimate](https://usainvoice.invoicegenius.in/generator?type=quotation): Formal price quotation with "Valid Until" expiry date, estimated total, and client acceptance signature block.
+- [Purchase Order (PO)](https://usainvoice.invoicegenius.in/generator?type=purchase-order): Procurement order issued to vendors/suppliers with expected delivery date and supplier acknowledgment.
+- [Work Order / Job Ticket](https://usainvoice.invoicegenius.in/generator?type=work-order): Job authorization with assigned technician, priority level, job site, scheduled/completion dates, and dual sign-off.
+- [Credit Note / Memo](https://usainvoice.invoicegenius.in/generator?type=credit-note): Billing adjustment referencing the original invoice number, date, reason for credit, and RMA number.
+- [Payment Receipt](https://usainvoice.invoicegenius.in/generator?type=receipt): Payment confirmation receipt featuring a "PAID - PAYMENT RECEIVED" badge and settlement summary.
+- [Delivery Note / Packing Slip](https://usainvoice.invoicegenius.in/generator?type=road-challan): Logistics dispatch document with carrier/vehicle details, optional price-hiding (Packing Slip mode), and dual carrier/recipient signatures.
+- [Shipping / Delivery Order](https://usainvoice.invoicegenius.in/generator?type=delivery-instruction): Freight dispatch instructions for carriers and warehouse teams.
+- [Bill of Lading (BOL) / Waybill](https://usainvoice.invoicegenius.in/generator?type=eway-bill): Carrier consignment document with consignor/consignee details and route information.
 
-## Key Features & Pages
-- [Home](/): Overview, features, templates gallery, and Frequently Asked Questions.
-- [Document Generator](/generator): Multi-tab editor with live responsive preview, Full View mode, 4 visual theme presets, Tax Exclusive/Inclusive toggle, direct Print (`@media print`), JSON export/import, and multi-page PDF export with repeating headers and page numbers.
-- [User Guide](/guide): Step-by-step instructions on creating and exporting documents.
+## Key Pages
+- [Home](https://usainvoice.invoicegenius.in/): Overview, features, templates gallery, US/EU compliance FAQ.
+- [Document Generator](https://usainvoice.invoicegenius.in/generator): Multi-tab editor with live responsive preview, Full View mode, 4 visual theme presets, Tax Exclusive/Inclusive toggle, direct Print (`@media print`), JSON export/import, and multi-page PDF export with repeating headers and page numbers.
+- [User Guide](https://usainvoice.invoicegenius.in/guide): Step-by-step instructions on creating and exporting documents.

@@ -296,6 +296,14 @@ export default function Home() {
                 },
                 {
                   "@type": "Question",
+                  "name": "Does USAinvoice support US Sales Tax, EU VAT, USD/EUR/GBP, and Letter/A4 paper sizes?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. USAinvoice is built for US, UK, and European businesses. It supports USD ($), EUR (€), GBP (£), and other global currencies, both Tax Exclusive (US Sales Tax) and Tax Inclusive (EU/UK VAT) calculations per item, and exports PDFs in US Letter (8.5 × 11 in), Legal, A4 (210 × 297 mm), and A3."
+                  }
+                },
+                {
+                  "@type": "Question",
                   "name": "Does USAinvoice support multi-page PDFs, custom taxes, and backups?",
                   "acceptedAnswer": {
                     "@type": "Answer",
@@ -324,6 +332,10 @@ export default function Home() {
               {
                 q: "What types of business documents can I create?",
                 a: "You can create 9 international US/EU standard documents: Commercial Invoices, Quotes/Estimates, Purchase Orders (PO), Work Orders, Credit Memos, Payment Receipts, Delivery Notes/Packing Slips, Shipping Orders, and Bills of Lading (BOL) — each with its own tailored layout."
+              },
+              {
+                q: "Does USAinvoice support US Sales Tax, EU VAT, USD/EUR/GBP, and Letter/A4 paper sizes?",
+                a: "Yes. USAinvoice is designed for US, UK, and European standards—supporting USD ($), EUR (€), GBP (£), Tax Exclusive (US Sales Tax) and Tax Inclusive (EU/UK VAT) per item, plus US Letter, Legal, A4, and A3 PDF sizes."
               },
               {
                 q: "Does USAinvoice support multi-page PDFs, custom taxes, and backups?",

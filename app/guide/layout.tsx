@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/guide",
+  },
   title: "User Guide — How to Create & Export Business Documents",
   description:
     "Step-by-step guide on using USAinvoice to create commercial invoices, quotes, purchase orders, work orders, credit memos, and shipping documents with custom tax rates, themes, and JSON backups.",
