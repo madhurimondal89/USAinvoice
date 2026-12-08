@@ -83,8 +83,8 @@ export default function DocumentTypeSelector({ onSelect }: DocumentTypeSelectorP
 
   return (
     <div className="text-center mb-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-4">Choose Document Type</h1>
-      <p className="text-lg text-gray-600 mb-12">Select the type of business document you want to create</p>
+      <h2 className="text-2xl font-bold text-gray-900 mb-3">Choose Document Type</h2>
+      <p className="text-base text-gray-600 mb-10">Select the type of business document you want to create</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {documentTypes.map((doc) => (

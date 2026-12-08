@@ -85,6 +85,14 @@ export default function GuidePage() {
               <Link href="/guide" className="text-indigo-600 font-semibold text-sm">
                 Guide
               </Link>
+              <a
+                href="https://invoicegenius.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-700 hover:text-indigo-600 transition-colors text-sm font-medium hidden sm:inline"
+              >
+                InvoiceGenius
+              </a>
               <Link
                 href="/generator"
                 className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors text-sm font-medium"

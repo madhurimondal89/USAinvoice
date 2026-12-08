@@ -4,9 +4,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/guide",
   },
-  title: "User Guide — How to Create & Export Business Documents",
+  title: "User Guide — Create & Export Invoices",
   description:
-    "Step-by-step guide on using USAinvoice to create commercial invoices, quotes, purchase orders, work orders, credit memos, and shipping documents with custom tax rates, themes, and JSON backups.",
+    "Step-by-step guide to creating US commercial invoices, quotes, POs, and shipping documents with custom tax rates, themes, and JSON backups.",
 };
 
 const howToJsonLd = {

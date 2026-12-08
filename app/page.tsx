@@ -28,6 +28,7 @@ export default function Home() {
               <a href="#templates" onClick={(e) => handleSmoothScroll(e, 'templates')} className="text-gray-700 hover:text-indigo-600 transition-colors cursor-pointer">Templates</a>
               <a href="#personal-templates" onClick={(e) => handleSmoothScroll(e, 'personal-templates')} className="text-gray-700 hover:text-indigo-600 transition-colors cursor-pointer">Personal Templates</a>
               <Link href="/guide" className="text-gray-700 hover:text-indigo-600 transition-colors">Guide</Link>
+              <a href="https://invoicegenius.in/" target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-indigo-600 transition-colors">InvoiceGenius</a>
               <Link href="/generator" className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
                 Start Creating
               </Link>
@@ -396,14 +397,24 @@ export default function Home() {
             <div>
               <h3 className="text-lg font-semibold mb-4">Company</h3>
               <ul className="space-y-2 text-gray-400">
+                <li><a href="https://invoicegenius.in/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">InvoiceGenius</a></li>
                 <li>About Us</li>
                 <li>Privacy Policy</li>
                 <li>Terms of Service</li>
-                <li>Blog</li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+          <div className="border-t border-gray-800 mt-8 pt-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-400">
+              <span className="text-gray-500 font-medium">More Free Tools:</span>
+              <a href="https://freeyoutubetools.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Free YouTube Tools</a>
+              <a href="https://calculatorfree.in/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">CalculatorFree</a>
+              <a href="https://imagecompress.in/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">ImageCompress</a>
+              <a href="https://snowdaycalculatorfree.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Snow Day Calculator</a>
+              <a href="https://mytempmails.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">MyTempMails</a>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-6 pt-8 text-center text-gray-400">
             <p>&copy; {new Date().getFullYear()} USAinvoice. All rights reserved.</p>
           </div>
         </div>

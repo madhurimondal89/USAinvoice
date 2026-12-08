@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "USAinvoice — Free Commercial Invoice, Quote, PO & Packing Slip Generator",
+    default: "USAinvoice — Free US Invoice & Packing Slip Generator",
     template: "%s | USAinvoice",
   },
   description:
-    "Create professional commercial invoices, quotes, purchase orders, work orders, credit memos, receipts, delivery notes, and bills of lading free in your browser. Zero sign-up, auto-save drafts, custom themes, and instant PDF export.",
+    "Create US commercial invoices, quotes, POs and packing slips free in your browser. No sign-up, auto-save, instant PDF export.",
   keywords: [
     "free invoice generator",
     "commercial invoice maker",
@@ -44,16 +44,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://usainvoice.invoicegenius.in",
-    title: "USAinvoice — Free Business Document & Invoice Generator",
+    title: "USAinvoice — Free US Invoice & Packing Slip Generator",
     description:
-      "Generate 9 types of US/EU standard business documents free in your browser: Commercial Invoices, Quotes, POs, Work Orders, Credit Memos, Receipts, Delivery Notes & Bills of Lading.",
+      "Create US commercial invoices, quotes, POs and packing slips free in your browser. No sign-up, auto-save, instant PDF export.",
     siteName: "USAinvoice",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "USAinvoice — Free US Invoice & Packing Slip Generator",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "USAinvoice — Free Business Document & Invoice Generator",
+    title: "USAinvoice — Free US Invoice & Packing Slip Generator",
     description:
-      "Create and export professional invoices, quotes, POs, and shipping documents in seconds. 100% browser-based, private, and free.",
+      "Create US commercial invoices, quotes, POs and packing slips free in your browser. No sign-up, instant PDF export.",
+    images: ["/opengraph-image.png"],
   },
 };
 
