@@ -10,6 +10,12 @@ export const metadata: Metadata = {
       "x-default": "https://invoicegenius.in/",
     },
   },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+  },
 };
 
 export default function HomePage() {

@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: "User Guide — Create & Export Invoices",
   description:
     "Step-by-step guide to creating US commercial invoices, quotes, POs, and shipping documents with custom tax rates, themes, and JSON backups.",
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+  },
 };
 
 const howToJsonLd = {

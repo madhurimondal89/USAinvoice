@@ -1,0 +1,74 @@
+# USAinvoice — Full Reference
+
+> Free, 100% browser-based business document and invoice generator built for US, UK, Canadian, Australian, and European businesses. Zero sign-up, client-side `localStorage` auto-save, and instant multi-page PDF export.
+
+Official URL: https://usainvoice.invoicegenius.in/
+Main / Regional Sister Platform (India): https://invoicegenius.in/
+
+---
+
+## 1. Architecture & Privacy Model
+
+- **100% Client-Side Execution:** All document editing, tax calculation, image/logo embedding, signature capture, and PDF generation (via `jsPDF` + `jspdf-autotable`) run locally inside the user's browser.
+- **No Server Storage:** No company info, client names, line items, or financial figures are uploaded to any backend server.
+- **Auto-Save & JSON Backup:** Drafts auto-save in browser `localStorage`. Users can export and re-import their entire document state as a `.json` file.
+
+---
+
+## 2. Supported Document Types (9 Templates)
+
+1. **Commercial Invoice** (`/generator?type=invoice`)
+   - Standard billing invoice with invoice number, issue date, due date, payment terms, bank/wire/payment instructions, itemized tax breakdown, and subtotal/tax/discount/grand total.
+2. **Quote / Estimate** (`/generator?type=quotation`)
+   - Formal price quotation with "Valid Until" expiry date, estimated total, and client acceptance signature block.
+3. **Purchase Order (PO)** (`/generator?type=purchase-order`)
+   - Procurement order issued to vendors/suppliers with expected delivery date, shipping address, and supplier acknowledgment.
+4. **Work Order / Job Ticket** (`/generator?type=work-order`)
+   - Service/job authorization with assigned technician, priority level, job site location, scheduled/completion dates, and dual sign-off.
+5. **Credit Note / Memo** (`/generator?type=credit-note`)
+   - Billing adjustment referencing the original invoice number, original invoice date, reason for credit, and RMA number.
+6. **Payment Receipt** (`/generator?type=receipt`)
+   - Payment confirmation receipt featuring a "PAID - PAYMENT RECEIVED" badge, payment method, and settlement summary.
+7. **Delivery Note / Packing Slip** (`/generator?type=road-challan`)
+   - Logistics dispatch document with carrier/vehicle details, optional price-hiding (Packing Slip mode), and dual carrier/recipient signatures.
+8. **Shipping / Delivery Order** (`/generator?type=delivery-instruction`)
+   - Freight dispatch instructions for carriers and warehouse teams.
+9. **Bill of Lading (BOL) / Waybill** (`/generator?type=eway-bill`)
+   - Carrier consignment document with consignor/consignee details, route information, and freight terms.
+
+---
+
+## 3. Tax, Currency & Paper Size Specifications
+
+- **Tax Modes:**
+  - **Tax Exclusive (US Sales Tax style):** Tax is calculated on top of the line-item subtotal (`Total = Subtotal + Tax`).
+  - **Tax Inclusive (EU/UK VAT style):** Unit prices already include tax; the tax component is extracted and displayed in the breakdown.
+  - Per-item custom tax rates and overall discounts are supported.
+- **Currencies:** USD ($), EUR (€), GBP (£), CAD (C$), AUD (A$), and other international currencies with configurable symbol/formatting.
+- **Paper Sizes:** US Letter (8.5 × 11 in), US Legal (8.5 × 14 in), A4 (210 × 297 mm), and A3 (297 × 420 mm).
+- **Multi-Page PDF Export:** Automatically paginates long item tables with repeating table headers and page numbering (`Page X of Y`), plus direct browser print (`@media print`).
+
+---
+
+## 4. Visual Customization
+
+- **Theme Presets:** Bold Indigo, Minimal Modern, Classic Corporate, Emerald Executive.
+- **Custom Controls:** Company logo upload, digital signature / signature block, custom accent colors, font selection, watermarks, and Full View live preview mode.
+
+---
+
+## 5. Site Pages
+
+- [Home](https://usainvoice.invoicegenius.in/): Product overview, features, template gallery, FAQ.
+- [Document Generator](https://usainvoice.invoicegenius.in/generator): Full interactive document editor and PDF exporter.
+- [User Guide](https://usainvoice.invoicegenius.in/guide): Step-by-step instructions.
+- [About](https://usainvoice.invoicegenius.in/about): Product background and InvoiceGenius ecosystem.
+- [Privacy Policy](https://usainvoice.invoicegenius.in/privacy): Client-side privacy and `localStorage` policy.
+- [Terms of Service](https://usainvoice.invoicegenius.in/terms): Usage terms and tax compliance responsibility.
+- [Contact](https://usainvoice.invoicegenius.in/contact): Support and documentation links.
+
+---
+
+## 6. Related Platforms
+
+- [InvoiceGenius India](https://invoicegenius.in/): Main regional platform (`en-IN`) for Indian businesses, supporting Indian GST tax invoicing (CGST, SGST, IGST, HSN/SAC codes), UPI QR payment code generation, and Hand Bill / Kachha Bill formats.

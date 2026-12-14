@@ -7,39 +7,14 @@ export const metadata: Metadata = {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
   },
-  alternates: {
-    canonical: "/",
-  },
   title: {
     default: "USAinvoice — Free US Invoice & Packing Slip Generator",
     template: "%s | USAinvoice",
   },
   description:
     "Create US commercial invoices, quotes, POs and packing slips free in your browser. No sign-up, auto-save, instant PDF export.",
-  keywords: [
-    "free invoice generator",
-    "commercial invoice maker",
-    "quote and estimate generator",
-    "purchase order template online",
-    "work order generator",
-    "credit memo template",
-    "delivery note packing slip",
-    "bill of lading pdf generator",
-    "browser based invoice app",
-    "no signup invoice pdf",
-  ],
   authors: [{ name: "USAinvoice" }],
   creator: "USAinvoice",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
