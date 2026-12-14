@@ -15,7 +15,7 @@ export default function GeneratorClient({
 }) {
   const searchParams = useSearchParams();
   const [selectedDocType, setSelectedDocType] = useState<string>(initialDocType);
-  const [documentData, setDocumentData] = useState<any>();
+  const [documentData, setDocumentData] = useState<any>({});
   const [showPreview, setShowPreview] = useState(false);
   const [pageSize, setPageSize] = useState<string>('a4');
   const [isExporting, setIsExporting] = useState(false);

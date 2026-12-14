@@ -13,7 +13,7 @@ interface PreviewPanelProps {
   onToggleFullPreview?: () => void;
 }
 
-export default function PreviewPanel({ documentType, data, fullPreview = false, pageSize = 'a4', onPageSizeChange, onToggleFullPreview }: PreviewPanelProps) {
+export default function PreviewPanel({ documentType, data = {}, fullPreview = false, pageSize = 'a4', onPageSizeChange, onToggleFullPreview }: PreviewPanelProps) {
   const [isExporting, setIsExporting] = useState(false);
   const [exportStatus, setExportStatus] = useState<string>('');
 
