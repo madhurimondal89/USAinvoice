@@ -17,23 +17,23 @@ Main / Regional Sister Platform (India): https://invoicegenius.in/
 
 ## 2. Supported Document Types (9 Templates)
 
-1. **Commercial Invoice** (`/generator?type=invoice`)
+1. **Commercial Invoice** (https://usainvoice.invoicegenius.in/commercial-invoice)
    - Standard billing invoice with invoice number, issue date, due date, payment terms, bank/wire/payment instructions, itemized tax breakdown, and subtotal/tax/discount/grand total.
-2. **Quote / Estimate** (`/generator?type=quotation`)
+2. **Quote / Estimate** (https://usainvoice.invoicegenius.in/quote)
    - Formal price quotation with "Valid Until" expiry date, estimated total, and client acceptance signature block.
-3. **Purchase Order (PO)** (`/generator?type=purchase-order`)
+3. **Purchase Order (PO)** (https://usainvoice.invoicegenius.in/purchase-order)
    - Procurement order issued to vendors/suppliers with expected delivery date, shipping address, and supplier acknowledgment.
-4. **Work Order / Job Ticket** (`/generator?type=work-order`)
+4. **Work Order / Job Ticket** (https://usainvoice.invoicegenius.in/work-order)
    - Service/job authorization with assigned technician, priority level, job site location, scheduled/completion dates, and dual sign-off.
-5. **Credit Note / Memo** (`/generator?type=credit-note`)
+5. **Credit Note / Memo** (https://usainvoice.invoicegenius.in/credit-note)
    - Billing adjustment referencing the original invoice number, original invoice date, reason for credit, and RMA number.
-6. **Payment Receipt** (`/generator?type=receipt`)
+6. **Payment Receipt** (https://usainvoice.invoicegenius.in/receipt)
    - Payment confirmation receipt featuring a "PAID - PAYMENT RECEIVED" badge, payment method, and settlement summary.
-7. **Delivery Note / Packing Slip** (`/generator?type=road-challan`)
+7. **Delivery Note / Packing Slip** (https://usainvoice.invoicegenius.in/packing-slip)
    - Logistics dispatch document with carrier/vehicle details, optional price-hiding (Packing Slip mode), and dual carrier/recipient signatures.
-8. **Shipping / Delivery Order** (`/generator?type=delivery-instruction`)
+8. **Shipping / Delivery Order** (https://usainvoice.invoicegenius.in/shipping-order)
    - Freight dispatch instructions for carriers and warehouse teams.
-9. **Bill of Lading (BOL) / Waybill** (`/generator?type=eway-bill`)
+9. **Bill of Lading (BOL) / Waybill** (https://usainvoice.invoicegenius.in/bill-of-lading)
    - Carrier consignment document with consignor/consignee details, route information, and freight terms.
 
 ---
@@ -61,7 +61,16 @@ Main / Regional Sister Platform (India): https://invoicegenius.in/
 
 - [Home](https://usainvoice.invoicegenius.in/): Product overview, features, template gallery, FAQ.
 - [Document Generator](https://usainvoice.invoicegenius.in/generator): Full interactive document editor and PDF exporter.
-- [User Guide](https://usainvoice.invoicegenius.in/guide): Step-by-step instructions.
+- [Commercial Invoice Generator](https://usainvoice.invoicegenius.in/commercial-invoice): Dedicated US commercial invoice editor & guide.
+- [Quote & Estimate Generator](https://usainvoice.invoicegenius.in/quote): Dedicated quotation editor & guide.
+- [Purchase Order (PO) Generator](https://usainvoice.invoicegenius.in/purchase-order): Dedicated PO editor & guide.
+- [Work Order Generator](https://usainvoice.invoicegenius.in/work-order): Dedicated job ticket & work order editor.
+- [Credit Note / Memo Generator](https://usainvoice.invoicegenius.in/credit-note): Dedicated credit memo editor.
+- [Payment Receipt Generator](https://usainvoice.invoicegenius.in/receipt): Dedicated payment receipt editor.
+- [Packing Slip / Delivery Note Generator](https://usainvoice.invoicegenius.in/packing-slip): Dedicated packing slip editor.
+- [Shipping / Delivery Order Generator](https://usainvoice.invoicegenius.in/shipping-order): Dedicated shipping order editor.
+- [Bill of Lading (BOL) Generator](https://usainvoice.invoicegenius.in/bill-of-lading): Dedicated BOL / waybill editor.
+- [User Guide](https://usainvoice.invoicegenius.in/guide): Complete documentation and billing guide.
 - [About](https://usainvoice.invoicegenius.in/about): Product background and InvoiceGenius ecosystem.
 - [Privacy Policy](https://usainvoice.invoicegenius.in/privacy): Client-side privacy and `localStorage` policy.
 - [Terms of Service](https://usainvoice.invoicegenius.in/terms): Usage terms and tax compliance responsibility.
