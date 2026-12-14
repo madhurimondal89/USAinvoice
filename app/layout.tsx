@@ -66,6 +66,46 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://usainvoice.invoicegenius.in/#organization",
+  name: "USAinvoice",
+  alternateName: ["USAinvoice by InvoiceGenius", "InvoiceGenius USA"],
+  url: "https://usainvoice.invoicegenius.in/",
+  logo: "https://usainvoice.invoicegenius.in/icon.svg",
+  disambiguatingDescription:
+    "Free browser-based US, UK, and European commercial invoice, quote, purchase order, and packing slip generator (distinct from InvoiceGenius India at invoicegenius.in, which specializes in Indian GST, UPI QR, and Hand Bill invoicing).",
+  parentOrganization: {
+    "@type": "Organization",
+    name: "InvoiceGenius",
+    url: "https://invoicegenius.in/",
+  },
+  sameAs: ["https://invoicegenius.in/"],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://usainvoice.invoicegenius.in/#website",
+  name: "USAinvoice",
+  alternateName: "USAinvoice — Free US Invoice & Packing Slip Generator",
+  url: "https://usainvoice.invoicegenius.in/",
+  inLanguage: "en-US",
+  publisher: {
+    "@id": "https://usainvoice.invoicegenius.in/#organization",
+  },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate:
+        "https://usainvoice.invoicegenius.in/generator?type={search_term_string}",
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
 const softwareAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -75,6 +115,9 @@ const softwareAppJsonLd = {
   operatingSystem: "Any (Web Browser)",
   inLanguage: "en-US",
   areaServed: ["US", "EU", "GB", "CA", "AU"],
+  publisher: {
+    "@id": "https://usainvoice.invoicegenius.in/#organization",
+  },
   offers: {
     "@type": "Offer",
     price: "0",
@@ -100,6 +143,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}

@@ -21,3 +21,6 @@ USAinvoice allows freelancers, contractors, SMBs, and logistics teams across the
 - [Home](https://usainvoice.invoicegenius.in/): Overview, features, templates gallery, US/EU compliance FAQ.
 - [Document Generator](https://usainvoice.invoicegenius.in/generator): Multi-tab editor with live responsive preview, Full View mode, 4 visual theme presets, Tax Exclusive/Inclusive toggle, direct Print (`@media print`), JSON export/import, and multi-page PDF export with repeating headers and page numbers.
 - [User Guide](https://usainvoice.invoicegenius.in/guide): Step-by-step instructions on creating and exporting documents.
+
+## Related Platforms
+- [InvoiceGenius India](https://invoicegenius.in/): Main regional platform (`en-IN`) tailored for Indian businesses, featuring Indian GST tax invoicing (CGST/SGST/IGST & HSN/SAC codes), UPI QR payment code generation, and Hand Bill / Kachha Bill formats.
