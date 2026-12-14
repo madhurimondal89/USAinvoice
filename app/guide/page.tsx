@@ -111,10 +111,13 @@ export default function GuidePage() {
             User Guide
           </span>
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            How to Use USAinvoice
+            How to Use USAinvoice: Complete Document &amp; Billing Guide
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Create professional invoices, quotes, purchase orders, and shipping documents in minutes — no account required.
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-3">
+            Create professional US commercial invoices, quotes, purchase orders, packing slips, and bills of lading in minutes — no account required.
+          </p>
+          <p className="text-xs text-gray-500">
+            By <span className="font-medium text-gray-700">USAinvoice Editorial Team</span> · Last updated December 14, 2026
           </p>
         </div>
 
@@ -146,6 +149,118 @@ export default function GuidePage() {
             </div>
           ))}
         </div>
+
+        {/* Detailed Document Type Reference */}
+        <section className="mt-14 bg-white rounded-2xl shadow-md p-6 sm:p-10 border border-gray-100 space-y-8">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Complete Reference: 9 US &amp; International Business Documents
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base">
+              Choosing the right document format keeps your accounting, procurement, and freight compliance clean. Below is when to use each template and what details to include.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-700 leading-relaxed">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/commercial-invoice" className="hover:text-indigo-600">1. Commercial Invoice</Link>
+              </h3>
+              <p>
+                Used for both US domestic B2B/freelance billing and international customs clearance. Include your legal business name, EIN or Tax ID, buyer billing and shipping addresses, Net 15/30/60 payment terms, itemized descriptions, and ACH/wire instructions.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/quote" className="hover:text-indigo-600">2. Quote / Estimate</Link>
+              </h3>
+              <p>
+                Sent to prospects before work begins so pricing and deliverables are agreed in writing. Always set a &quot;Valid Until&quot; expiration date, itemize labor or milestones, and enable the client acceptance signature block.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/purchase-order" className="hover:text-indigo-600">3. Purchase Order (PO)</Link>
+              </h3>
+              <p>
+                Issued by a buyer to a vendor or supplier to formally authorize a purchase. Include a unique PO number, ship-to dock address, expected delivery date, SKU quantities, agreed unit prices, and buyer authorization.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/work-order" className="hover:text-indigo-600">4. Work Order / Job Ticket</Link>
+              </h3>
+              <p>
+                Built for field service, HVAC, IT, repair, and contractor teams. Tracks assigned technician, priority level, job site location, scheduled and completion dates, parts, labor hours, and dual sign-off.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/credit-note" className="hover:text-indigo-600">5. Credit Note / Credit Memo</Link>
+              </h3>
+              <p>
+                Issued to reduce or refund an already-issued invoice due to returned goods, damaged shipments, or billing corrections. Always reference the original invoice number, date, reason for credit, and RMA number if applicable.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/receipt" className="hover:text-indigo-600">6. Payment Receipt</Link>
+              </h3>
+              <p>
+                Confirms that funds have been received via ACH, wire transfer, check, card, or cash. Displays a clear &quot;PAID - PAYMENT RECEIVED&quot; badge along with the payment reference number and settlement summary.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/packing-slip" className="hover:text-indigo-600">7. Delivery Note / Packing Slip</Link>
+              </h3>
+              <p>
+                Travels inside or alongside physical packages so receiving teams can verify box counts and SKU quantities. Toggle Packing Slip mode to hide unit prices and totals when shipping directly to end customers.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/shipping-order" className="hover:text-indigo-600">8. Shipping / Delivery Order</Link>
+              </h3>
+              <p>
+                Coordinates warehouse pick-and-pack teams and LTL/FTL freight carriers with clear dock schedules, handling instructions, and consignee contact information.
+              </p>
+            </div>
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50 md:col-span-2">
+              <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                <Link href="/bill-of-lading" className="hover:text-indigo-600">9. Bill of Lading (BOL) / Waybill</Link>
+              </h3>
+              <p>
+                Legal carrier consignment document detailing consignor (shipper), consignee (receiver), carrier name, trailer or container number, route details, cargo descriptions, weights, and dual shipper/carrier signatures.
+              </p>
+            </div>
+          </div>
+
+          <div className="border-t border-gray-200 pt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-gray-700 leading-relaxed">
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">
+                US Sales Tax vs. EU/UK VAT Explained
+              </h2>
+              <p className="mb-3">
+                In the United States, sales tax is almost always <strong>Tax Exclusive</strong>: you quote and list net unit prices, and state/local sales tax is calculated on top of the subtotal.
+              </p>
+              <p>
+                In the UK and European Union, consumer and many B2B prices are often <strong>Tax Inclusive</strong> (VAT is already built into the unit price). Switching to Tax Inclusive mode in USAinvoice automatically extracts the VAT component from each line item so your invoice shows the exact net amount, VAT amount, and gross total without inflating the final price.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">
+                Paper Sizes, Multi-Page PDFs &amp; Local Privacy
+              </h2>
+              <p className="mb-3">
+                USAinvoice supports <strong>US Letter (8.5 × 11 in)</strong>, <strong>US Legal (8.5 × 14 in)</strong>, <strong>A4 (210 × 297 mm)</strong>, and <strong>A3</strong>. When an invoice spans multiple pages, the PDF exporter automatically repeats table headers and adds page numbers on every page.
+              </p>
+              <p>
+                Because all data stays in your browser&apos;s <code className="bg-gray-100 px-1.5 py-0.5 rounded">localStorage</code>, we recommend exporting a <strong>JSON backup</strong> after finishing important documents so you can restore or duplicate them later across devices.
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* Bottom CTA */}
         <div className="mt-12 bg-indigo-600 rounded-2xl p-8 text-center text-white shadow-lg">

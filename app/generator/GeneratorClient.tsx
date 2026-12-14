@@ -8,9 +8,13 @@ import DocumentEditor from './DocumentEditor';
 import PreviewPanel from './PreviewPanel';
 import PDFExporter from './PDFExporter';
 
-export default function GeneratorClient() {
+export default function GeneratorClient({
+  initialDocType = '',
+}: {
+  initialDocType?: string;
+}) {
   const searchParams = useSearchParams();
-  const [selectedDocType, setSelectedDocType] = useState<string>('');
+  const [selectedDocType, setSelectedDocType] = useState<string>(initialDocType);
   const [documentData, setDocumentData] = useState<any>();
   const [showPreview, setShowPreview] = useState(false);
   const [pageSize, setPageSize] = useState<string>('a4');

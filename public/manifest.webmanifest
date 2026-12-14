@@ -1,0 +1,16 @@
+{
+  "name": "USAinvoice — Free US Invoice & Document Generator",
+  "short_name": "USAinvoice",
+  "description": "Create US commercial invoices, quotes, POs, and packing slips free in your browser with instant PDF export.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

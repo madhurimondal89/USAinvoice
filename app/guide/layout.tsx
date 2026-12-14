@@ -50,6 +50,44 @@ const howToJsonLd = {
   ],
 };
 
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Complete Guide to Creating US Invoices, Quotes, POs & Shipping Documents",
+  description:
+    "Step-by-step guide covering all 9 USAinvoice document types, US Sales Tax vs EU/UK VAT calculations, US Letter & A4 PDF export, and local JSON backups.",
+  author: {
+    "@type": "Organization",
+    name: "USAinvoice Editorial Team",
+    url: "https://usainvoice.invoicegenius.in/about",
+  },
+  publisher: {
+    "@id": "https://usainvoice.invoicegenius.in/#organization",
+  },
+  datePublished: "2026-12-14",
+  dateModified: "2026-12-14",
+  mainEntityOfPage: "https://usainvoice.invoicegenius.in/guide",
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://usainvoice.invoicegenius.in/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "User Guide",
+      item: "https://usainvoice.invoicegenius.in/guide",
+    },
+  ],
+};
+
 export default function GuideLayout({
   children,
 }: {
@@ -60,6 +98,14 @@ export default function GuideLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {children}
     </>

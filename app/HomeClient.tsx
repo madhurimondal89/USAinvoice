@@ -40,12 +40,6 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/10 to-blue-600/10"></div>
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-10"
-          style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200&h=600)'
-          }}
-        ></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -83,37 +77,37 @@ export default function Home() {
                 title: "Drag & Drop Interface",
                 description: "Intuitive drag-and-drop document creation with real-time preview",
                 icon: "ri-drag-drop-line",
-                image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=600&h=400"
+                image: "/images/previews/drag-drop-editor.svg"
               },
               {
                 title: "Multiple Document Types",
                 description: "Create invoices, quotes, purchase orders, credit memos, work orders, and packing slips",
                 icon: "ri-file-list-3-line",
-                image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&q=80&w=600&h=400"
+                image: "/images/previews/multiple-document-types.svg"
               },
               {
                 title: "Custom Templates",
                 description: "Choose from beautiful templates or create your own custom designs",
                 icon: "ri-layout-3-line",
-                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600&h=400"
+                image: "/images/previews/custom-templates.svg"
               },
               {
                 title: "Logo Upload",
                 description: "Add your company logo and branding to all documents",
                 icon: "ri-image-add-line",
-                image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=600&h=400"
+                image: "/images/previews/logo-branding.svg"
               },
               {
                 title: "Digital Signatures",
                 description: "Incorporate digital signatures or add signature spaces",
                 icon: "ri-edit-line",
-                image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=600&h=400"
+                image: "/images/previews/digital-signatures.svg"
               },
               {
                 title: "Auto Calculations",
                 description: "Automatic calculations for totals, taxes, and discounts",
                 icon: "ri-calculator-line",
-                image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600&h=400"
+                image: "/images/previews/auto-calculations.svg"
               }
             ].map((feature, index) => (
               <div key={index} className="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-all transform hover:scale-105 border border-gray-100">
@@ -153,17 +147,17 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { name: "Commercial Invoice", icon: "ri-bill-line", color: "bg-blue-500", type: "invoice" },
-              { name: "Quote / Estimate", icon: "ri-price-tag-3-line", color: "bg-pink-500", type: "quotation" },
-              { name: "Purchase Order (PO)", icon: "ri-shopping-cart-line", color: "bg-purple-500", type: "purchase-order" },
-              { name: "Work Order", icon: "ri-tools-line", color: "bg-green-500", type: "work-order" },
-              { name: "Credit Note / Memo", icon: "ri-refund-line", color: "bg-orange-500", type: "credit-note" },
-              { name: "Payment Receipt", icon: "ri-receipt-line", color: "bg-teal-500", type: "receipt" },
-              { name: "Delivery Note / Slip", icon: "ri-truck-line", color: "bg-indigo-500", type: "road-challan" },
-              { name: "Shipping Order", icon: "ri-ship-line", color: "bg-cyan-500", type: "delivery-instruction" },
-              { name: "Bill of Lading (BOL)", icon: "ri-file-shield-line", color: "bg-emerald-500", type: "eway-bill" }
+              { name: "Commercial Invoice", icon: "ri-bill-line", color: "bg-blue-500", slug: "commercial-invoice" },
+              { name: "Quote / Estimate", icon: "ri-price-tag-3-line", color: "bg-pink-500", slug: "quote" },
+              { name: "Purchase Order (PO)", icon: "ri-shopping-cart-line", color: "bg-purple-500", slug: "purchase-order" },
+              { name: "Work Order", icon: "ri-tools-line", color: "bg-green-500", slug: "work-order" },
+              { name: "Credit Note / Memo", icon: "ri-refund-line", color: "bg-orange-500", slug: "credit-note" },
+              { name: "Payment Receipt", icon: "ri-receipt-line", color: "bg-teal-500", slug: "receipt" },
+              { name: "Delivery Note / Slip", icon: "ri-truck-line", color: "bg-indigo-500", slug: "packing-slip" },
+              { name: "Shipping Order", icon: "ri-ship-line", color: "bg-cyan-500", slug: "shipping-order" },
+              { name: "Bill of Lading (BOL)", icon: "ri-file-shield-line", color: "bg-emerald-500", slug: "bill-of-lading" }
             ].map((doc, index) => (
-              <Link key={index} href={`/generator?type=${doc.type}`} className="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-all transform hover:scale-105 cursor-pointer border border-gray-100">
+              <Link key={index} href={`/${doc.slug}`} className="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-all transform hover:scale-105 cursor-pointer border border-gray-100">
                 <div className={`w-16 h-16 ${doc.color} rounded-lg flex items-center justify-center mx-auto mb-4 shadow-sm`}>
                   <i className={`${doc.icon} text-2xl text-white`}></i>
                 </div>
@@ -192,53 +186,53 @@ export default function Home() {
                 description: "Standard professional invoice with itemized line items and tax breakdown",
                 icon: "ri-bill-line",
                 color: "bg-blue-500",
-                docType: "invoice",
-                image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=600&h=400"
+                slug: "commercial-invoice",
+                image: "/images/previews/commercial-invoice-template-us.svg"
               },
               {
                 name: "Quote / Estimate",
                 description: "Professional formal price quotation and estimates for prospect proposals",
                 icon: "ri-price-tag-3-line",
                 color: "bg-pink-500",
-                docType: "quotation",
-                image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=600&h=400"
+                slug: "quote",
+                image: "/images/previews/quote-estimate-template.svg"
               },
               {
                 name: "Purchase Order (PO)",
                 description: "Official procurement document issued to suppliers and vendors",
                 icon: "ri-shopping-cart-line",
                 color: "bg-purple-500",
-                docType: "purchase-order",
-                image: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&q=80&w=600&h=400"
+                slug: "purchase-order",
+                image: "/images/previews/purchase-order-template.svg"
               },
               {
                 name: "Work Order Ticket",
                 description: "Comprehensive work order template for task tracking and job assignments",
                 icon: "ri-tools-line",
                 color: "bg-green-500",
-                docType: "work-order",
-                image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=600&h=400"
+                slug: "work-order",
+                image: "/images/previews/work-order-template.svg"
               },
               {
                 name: "Credit Note / Memo",
                 description: "Official credit memo template for goods returns and account adjustments",
                 icon: "ri-refund-line",
                 color: "bg-orange-500",
-                docType: "credit-note",
-                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=600&h=400"
+                slug: "credit-note",
+                image: "/images/previews/credit-note-template.svg"
               },
               {
                 name: "Payment Receipt",
                 description: "Clean payment confirmation receipt acknowledging received funds",
                 icon: "ri-receipt-line",
                 color: "bg-teal-500",
-                docType: "receipt",
-                image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=600&h=400"
+                slug: "receipt",
+                image: "/images/previews/payment-receipt-template.svg"
               }
             ].map((template, index) => (
               <Link
                 key={index}
-                href={`/generator?type=${template.docType}`}
+                href={`/${template.slug}`}
                 className="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-all transform hover:scale-105 cursor-pointer border border-gray-100"
               >
                 <div className="w-full h-48 bg-gradient-to-br from-indigo-50 to-blue-100 rounded-lg mb-4 overflow-hidden relative flex items-center justify-center">

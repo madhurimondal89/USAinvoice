@@ -1,8 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#4f46e5",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://usainvoice.invoicegenius.in"),
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
@@ -90,6 +95,7 @@ const softwareAppJsonLd = {
   operatingSystem: "Any (Web Browser)",
   inLanguage: "en-US",
   areaServed: ["US", "EU", "GB", "CA", "AU"],
+  screenshot: "https://usainvoice.invoicegenius.in/opengraph-image.png",
   publisher: {
     "@id": "https://usainvoice.invoicegenius.in/#organization",
   },
