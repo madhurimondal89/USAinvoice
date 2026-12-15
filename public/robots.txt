@@ -29,4 +29,7 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
+User-agent: MistralAI-User
+Allow: /
+
 Sitemap: https://usainvoice.invoicegenius.in/sitemap.xml

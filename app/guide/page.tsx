@@ -260,6 +260,34 @@ export default function GuidePage() {
               </p>
             </div>
           </div>
+
+          <div className="border-t border-gray-200 pt-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-3">
+              Official Tax, Customs &amp; Freight References
+            </h2>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <li>
+                <a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">
+                  IRS Business Recordkeeping Guidelines ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://www.cbp.gov/trade/basic-import-export" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">
+                  U.S. CBP Commercial Invoice &amp; Packing List Guide ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-373" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">
+                  FMCSA 49 CFR Part 373 (Bills of Lading) ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://taxation-customs.ec.europa.eu/taxation/vat_en" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">
+                  European Commission — EU VAT Rules ↗
+                </a>
+              </li>
+            </ul>
+          </div>
         </section>
 
         {/* Bottom CTA */}

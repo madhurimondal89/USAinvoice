@@ -31,6 +31,19 @@ export default function DocumentLandingTemplate({
     ],
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: config.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   const otherDocs = ALL_DOCUMENT_SLUGS.filter((s) => s !== config.slug).map(
     (s) => DOCUMENT_LANDING_PAGES[s]
   );
@@ -40,6 +53,10 @@ export default function DocumentLandingTemplate({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <section className="bg-white border-b border-gray-200">
@@ -72,7 +89,43 @@ export default function DocumentLandingTemplate({
       </Suspense>
 
       <section className="bg-white border-t border-gray-200 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+          {/* Overview + Preview Image */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <h2 className="text-2xl font-bold text-gray-900">
+                What Is a {config.name} &amp; How It Works
+              </h2>
+              {config.overviewParagraphs.map((para, idx) => (
+                <p key={idx} className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                  {para}
+                </p>
+              ))}
+              <h3 className="text-lg font-semibold text-gray-900 pt-2">
+                How to Create a {config.name} in 4 Steps
+              </h3>
+              <ol className="list-decimal pl-5 space-y-1.5 text-sm text-gray-700">
+                {config.howToSteps.map((step, idx) => (
+                  <li key={idx}>{step}</li>
+                ))}
+              </ol>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="border border-gray-200 rounded-xl overflow-hidden bg-gray-50 shadow-sm">
+                <img
+                  src={config.previewImage}
+                  alt={config.previewAlt}
+                  width={600}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Use Cases + Essential Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
               <h2 className="text-xl font-bold text-gray-900 mb-3">
@@ -100,7 +153,50 @@ export default function DocumentLandingTemplate({
             </div>
           </div>
 
+          {/* Visible FAQ Section (matches FAQPage JSON-LD byte-for-byte) */}
           <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Frequently Asked Questions — {config.name}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {config.faqs.map((item, idx) => (
+                <div key={idx} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                  <h3 className="text-base font-semibold text-gray-900 mb-2">
+                    {item.q}
+                  </h3>
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Authoritative References */}
+          {config.references.length > 0 && (
+            <div className="border-t border-gray-200 pt-6">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-3">
+                Official Compliance &amp; Reference Resources
+              </h2>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {config.references.map((ref, idx) => (
+                  <li key={idx}>
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-indigo-600 hover:underline"
+                    >
+                      {ref.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Cross-links to other document types */}
+          <div className="border-t border-gray-200 pt-8">
             <h2 className="text-lg font-bold text-gray-900 mb-4">
               Other Free Business Document Generators
             </h2>
